@@ -1,0 +1,224 @@
+/* ======= Estilos Globais ======= */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap');
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #121212;
+  color: #ddd;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 0;
+}
+
+/* ======= Fumaça Rosa no Fundo ======= */
+@keyframes pinkSmoke {
+  0% {
+    background: rgba(255, 0, 255, 0.2), rgba(255, 0, 255, 0.3), rgba(0, 0, 0, 0.5);
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    background: rgba(255, 0, 255, 0.4), rgba(255, 0, 255, 0.5), rgba(0, 0, 0, 0.4);
+    transform: translateX(100px) translateY(50px);
+  }
+  100% {
+    background: rgba(255, 0, 255, 0.3), rgba(255, 0, 255, 0.6), rgba(0, 0, 0, 0.5);
+    transform: translateX(-100px) translateY(-50px);
+  }
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 0, 255, 0.2), rgba(255, 0, 255, 0.4), rgba(0, 0, 0, 0.5);
+  z-index: -1;
+  animation: pinkSmoke 15s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* ======= Barra de Navegação ======= */
+.navbar {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  color: #ff00ff;
+  text-decoration: none;
+  font-size: 28px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px #ff00ff;
+  transition: text-shadow 0.3s ease-in-out;
+}
+
+.nav-links {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #ff00ff;
+  text-shadow: 0 0 15px #ff00ff;
+}
+
+/* ======= Títulos e Textos (Neon Rosa) ======= */
+h1 {
+  font-size: 50px;
+  color: #ff00ff;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px #ff00ff, 0 0 30px #ff00ff;
+}
+
+h2, h3 {
+  color: #ff00ff;
+  text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+}
+
+/* ======= Seções de Conteúdo ======= */
+.content-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.content-container:hover {
+  transform: scale(1.02);
+}
+
+.content-section {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 30px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.content-section:hover {
+  transform: scale(1.02);
+}
+
+.text-description {
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+.text-description p {
+  font-size: 18px;
+  color: #ccc;
+}
+
+/* ======= Imagens de Introdução ======= */
+.intro-and-image {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.intro-and-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.intro-and-image img:hover {
+  transform: scale(1.05);
+}
+
+/* ======= Botões com Neon ======= */
+.btn-cta {
+  display: inline-block;
+  padding: 12px 24px;
+  margin-top: 30px;
+  background-color: #ff00ff;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-cta:hover {
+  background-color: #e600e6;
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+}
+
+.btn-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+/* ======= Efeitos de Foco em Campos de Entrada ======= */
+input, textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 12px;
+  font-size: 18px;
+  color: white;
+  border-radius: 8px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff00ff;
+  box-shadow: 0 0 10px #ff00ff;
+}
+
+/* ======= Transições Suaves nas Seções ======= */
+.content-container, .content-section {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ======= Keyframes para o Efeito Neon em Links ======= */
+@keyframes neonPulse {
+  0% {
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 15px #ff00ff, 0 0 20px #ff00ff;
+  }
+  50% {
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff, 0 0 40px #ff00ff;
+  }
+  100% {
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 15px #ff00ff, 0
